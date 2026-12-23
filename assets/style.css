@@ -87,3 +87,6 @@ tr.tot td{font-weight:650;border-top:2px solid var(--border)}
 .tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
 .leaflet-container{background:var(--track);font:inherit}
 @media (forced-colors:active){.seg-f,.bar{forced-color-adjust:none;border:1px solid CanvasText}}
+/* dark mode: darken the OpenStreetMap basemap (it has no dark style) */
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
+:root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}

@@ -243,20 +243,16 @@
   };
 
   /* ---------- map ---------- */
-  let map, layer, tiles, tileMode, mapLayer = 'W';
+  let map, layer, tiles, mapLayer = 'W';
   const STC = { F: '--good', P: '--warning', N: '--critical' };
   function drawMap() {
     if (!window.L) { document.getElementById('map').innerHTML = '<div class="empty" style="padding:16px">Map library could not load.</div>'; return; }
     if (!map) {
       map = L.map('map', { preferCanvas: true, scrollWheelZoom: false }).setView([12.0, 12.2], 7);
     }
-    const dark = cssVar('color-scheme') === 'dark' || getComputedStyle(document.querySelector('.viz-root')).colorScheme === 'dark';
-    const mode = dark ? 'dark_all' : 'light_all';
-    if (mode !== tileMode) {
-      if (tiles) tiles.remove();
-      tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/' + mode + '/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO', maxZoom: 18 }).addTo(map);
-      tileMode = mode;
+    if (!tiles) {
+      tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 19 }).addTo(map);
     }
     if (layer) layer.remove();
     const ring = cssVar('--surface-1') || '#fff';

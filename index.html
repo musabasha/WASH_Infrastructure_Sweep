@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WASH Infrastructure Sweep – Borno &amp; Yobe Dashboard</title>
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="viz-root">
+<header class="top">
+  <div>
+    <h1>WASH Infrastructure Sweep</h1>
+    <p class="sub">Water points and latrines mapped across 14 LGAs of Borno and Yobe States, Nigeria · <span id="period"></span> · <span id="nrec"></span></p>
+  </div>
+  <button id="themeBtn" class="btn ghost" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+</header>
+
+<nav class="filters" aria-label="Filters">
+  <label>State <select id="fState"></select></label>
+  <label>LGA <select id="fLga"></select></label>
+  <label>Location <select id="fSet"></select></label>
+  <button id="fReset" class="btn" type="button">Reset</button>
+  <span class="fnote" id="fNote"></span>
+</nav>
+
+<section class="kpis" id="kpis" aria-label="Headline figures"></section>
+
+<section class="grid">
+  <article class="card wide">
+    <div class="card-h"><h2>Facility map</h2>
+      <div class="seg" role="group" aria-label="Map layer">
+        <button class="segb on" data-layer="W" type="button">Water points</button>
+        <button class="segb" data-layer="L" type="button">Latrines</button>
+      </div>
+    </div>
+    <p class="cap">Each dot is a facility, coloured by its functionality status. Zoom in to see the detail.</p>
+    <div class="legend" id="mapLegend"></div>
+    <div id="map" role="img" aria-label="Map of mapped facilities coloured by functionality"></div>
+  </article>
+
+  <article class="card">
+    <div class="card-h"><h2>Water point functionality by source type</h2></div>
+    <p class="cap">Share of water points that are fully, partially or not functional</p>
+    <div class="legend status-legend"></div>
+    <div id="cWtype" class="chart"></div>
+  </article>
+
+  <article class="card">
+    <div class="card-h"><h2>Water points not functional, by LGA</h2></div>
+    <p class="cap">Hand pumps, motorised and solar boreholes and piped taps only (wells excluded). Sorted from worst to best.</p>
+    <div id="cWlga" class="chart"></div>
+  </article>
+
+  <article class="card">
+    <div class="card-h"><h2>Latrine stalls not functional, by LGA</h2></div>
+    <p class="cap">Share of individual latrine stalls (not blocks) that are not usable</p>
+    <div id="cLlga" class="chart"></div>
+  </article>
+
+  <article class="card">
+    <div class="card-h"><h2>Water point management &amp; access</h2></div>
+    <p class="cap">Share of water points where the answer was “yes”</p>
+    <div id="cWacc" class="chart"></div>
+  </article>
+
+  <article class="card">
+    <div class="card-h"><h2>Latrine safety, dignity &amp; hygiene</h2></div>
+    <p class="cap">Share of latrines or latrine blocks that meet each standard</p>
+    <div id="cLq" class="chart"></div>
+  </article>
+
+
+  <article class="card">
+    <div class="card-h"><h2>Dry-season pumping hours</h2></div>
+    <p class="cap">Hours a day the pump runs in the dry season, by borehole type. Used as a proxy for yield.</p>
+    <div class="legend" id="hrsLegend"></div>
+    <div id="cHrs" class="chart"></div>
+  </article>
+
+  <article class="card wide">
+    <div class="card-h"><h2>Functionality by where facilities are located</h2></div>
+    <p class="cap">Share not functional: water points (boreholes and taps), and latrine stalls</p>
+    <div class="two">
+      <div><h3>Water points</h3><div id="cSetW" class="chart"></div></div>
+      <div><h3>Latrine stalls</h3><div id="cSetL" class="chart"></div></div>
+    </div>
+  </article>
+
+  <article class="card wide">
+    <div class="card-h"><h2>LGA summary table</h2><button id="dlCsv" class="btn" type="button">Download CSV</button></div>
+    <div class="tablewrap"><table id="tLga"></table></div>
+  </article>
+</section>
+
+<footer class="foot">
+  <h2>About the data</h2>
+  <ul>
+    <li><b>Source:</b> two KoboToolbox survey rounds of the WASH Infrastructure Assessment. Round 1 ran May–Aug 2025 (Potiskum, Bade, Jakusko, Shani, Bama, Konduga). Round 2 ran Aug 2025–Apr 2026 (Nguru, Hawul, Nangere, Karasuwa, Ngala, Mafa, Dikwa). Both rounds were cleaned and combined into one dataset aligned to the deployed form.</li>
+    <li><b>Cleaning:</b> 77 duplicate submissions were removed. Implausible latrine counts and GPS points outside Borno/Yobe were blanked.</li>
+    <li><b>Definitions:</b> “not functional” means the facility is under construction, not working or unusable. Latrine stalls are counted per latrine within a block. When a block was not functional but the number of broken stalls was missing, all its stalls were counted as not functional.</li>
+    <li><b>Privacy:</b> only facility-level fields are published. Key-informant details, enumerator IDs, comments and photos are excluded. Coordinates are rounded to about 10 m.</li>
+    <li>Kwaya Kusar has a single record and is probably a mis-selected LGA. Population was not collected, so users per facility cannot be calculated.</li>
+  </ul>
+</footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+</div>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="data/wash_sweep.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
